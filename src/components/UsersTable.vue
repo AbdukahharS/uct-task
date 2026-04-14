@@ -1,6 +1,7 @@
 <script setup lang='ts'>
 import type { User } from '../types/user'
 import { ElButton, ElTag } from 'element-plus'
+import { POSITION_TAG_TYPES } from '../constants/positions'
 
 defineProps<{
   users: User[]
@@ -8,17 +9,10 @@ defineProps<{
 
 const emit = defineEmits<{
   edit: [user: User]
-  delete: [id: number]
+  delete: [id: string]
 }>()
 
-const positionType = (position: string): 'info' | 'primary' | 'success' | 'warning' | 'danger' => {
-  const map: Record<string, 'info' | 'primary' | 'success' | 'warning' | 'danger'> = {
-    'front-end': 'primary',
-    'back-end': 'success',
-    'full-stack': 'warning'
-  }
-  return map[position] || 'info'
-}
+const getTagType = (position: string) => POSITION_TAG_TYPES[position as keyof typeof POSITION_TAG_TYPES] || 'info'
 
 const statusType = (isActive: boolean) => isActive ? 'success' : 'danger'
 const statusText = (isActive: boolean) => isActive ? 'Active' : 'Inactive'
@@ -31,7 +25,7 @@ const statusText = (isActive: boolean) => isActive ? 'Active' : 'Inactive'
     <el-table-column prop='age' label='Age' width='80' />
     <el-table-column label='Position' width='120'>
       <template #default='{ row }'>
-        <el-tag :type='positionType(row.info.position)'>
+        <el-tag :type='getTagType(row.info.position)'>
           {{ row.info.position }}
         </el-tag>
       </template>

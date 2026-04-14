@@ -3,6 +3,8 @@ import { ref, watch, computed } from 'vue'
 import type { FormInstance, FormRules } from 'element-plus'
 import { ElDialog, ElForm, ElFormItem, ElInput, ElSelect, ElOption, ElSwitch } from 'element-plus'
 import type { User } from '../types/user'
+import { POSITIONS, POSITION_LABELS, type Position } from '../constants/positions'
+import { v4 as uuidv4 } from 'uuid'
 
 const props = defineProps<{
   visible: boolean
@@ -22,7 +24,7 @@ const dialogTitle = computed(() => isEdit.value ? 'Edit User' : 'Create User')
 const form = ref({
   name: '',
   age: 18,
-  position: 'front-end' as 'front-end' | 'back-end' | 'full-stack',
+  position: POSITIONS[0] as Position,
   isActive: true
 })
 
@@ -43,14 +45,14 @@ watch(() => props.visible, (val) => {
       form.value = {
         name: props.user.name,
         age: props.user.age,
-        position: props.user.info.position,
+        position: props.user.info.position as Position,
         isActive: props.user.info.isActive
       }
     } else {
       form.value = {
         name: '',
         age: 18,
-        position: 'front-end',
+        position: POSITIONS[0] as Position,
         isActive: true
       }
     }
@@ -62,7 +64,7 @@ const handleSubmit = async () => {
   await formRef.value.validate()
   
   const userData: User = {
-    id: props.user?.id ?? Date.now(),
+    id: props.user?.id ?? uuidv4(),
     name: form.value.name,
     age: form.value.age,
     info: {
@@ -96,9 +98,12 @@ const handleClose = () => {
       </el-form-item>
       <el-form-item label='Position'>
         <el-select v-model='form.position'>
-          <el-option label='Front-end' value='front-end' />
-          <el-option label='Back-end' value='back-end' />
-          <el-option label='Full-stack' value='full-stack' />
+          <el-option
+            v-for='pos in POSITIONS'
+            :key='pos'
+            :label='POSITION_LABELS[pos]'
+            :value='pos'
+          />
         </el-select>
       </el-form-item>
       <el-form-item label='Active'>

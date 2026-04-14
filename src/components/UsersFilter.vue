@@ -1,6 +1,7 @@
 <script setup lang='ts'>
 import { reactive } from 'vue'
 import { ElInput, ElSelect, ElOption } from 'element-plus'
+import { POSITIONS, POSITION_LABELS } from '../constants/positions'
 
 export interface FilterState {
   search: string
@@ -40,9 +41,12 @@ const updateFilters = () => {
       style='width: 150px; margin-right: 12px'
     >
       <el-option label='All' value='' />
-      <el-option label='Front-end' value='front-end' />
-      <el-option label='Back-end' value='back-end' />
-      <el-option label='Full-stack' value='full-stack' />
+      <el-option
+        v-for='pos in POSITIONS'
+        :key='pos'
+        :label='POSITION_LABELS[pos]'
+        :value='pos'
+      />
     </el-select>
     <el-select
       v-model='filters.isActive'

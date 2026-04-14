@@ -3,6 +3,7 @@ import { ref, computed, watch } from 'vue'
 import { ElButton, ElMessageBox } from 'element-plus'
 import type { User } from './types/user'
 import { users as mockUsers } from './mock/users'
+import { v4 as uuidv4 } from 'uuid'
 import UsersTable from './components/UsersTable.vue'
 import UsersFilter, { type FilterState } from './components/UsersFilter.vue'
 import UsersPagination from './components/UsersPagination.vue'
@@ -67,7 +68,7 @@ const handleEdit = (user: User) => {
   modalVisible.value = true
 }
 
-const handleDelete = async (id: number) => {
+const handleDelete = async (id: string) => {
   try {
     await ElMessageBox.confirm('Are you sure you want to delete this user?', 'Confirm Delete', {
       confirmButtonText: 'Delete',
@@ -90,8 +91,7 @@ const handleSave = (user: User) => {
       users.value[index] = { ...user, id: editingUser.value.id }
     }
   } else {
-    const newId = Math.max(...users.value.map(u => u.id), 0) + 1
-    users.value.push({ ...user, id: newId })
+    users.value.push({ ...user, id: uuidv4() })
   }
 }
 
