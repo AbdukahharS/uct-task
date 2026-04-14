@@ -20,7 +20,7 @@ const statusText = (isActive: boolean) => isActive ? 'Active' : 'Inactive'
 
 <template>
   <el-table :data='users' style='width: 100%'>
-    <el-table-column prop='id' label='#' width='60' />
+    <el-table-column type='index' label='#' width='60' />
     <el-table-column prop='name' label='Name' min-width='150' />
     <el-table-column prop='age' label='Age' width='80' />
     <el-table-column label='Position' width='120'>
