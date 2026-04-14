@@ -28,4 +28,4 @@ function generateUsers(count: number): User[] {
   return users
 }
 
-export const users = generateUsers(25)
+export const users = generateUsers(40)
